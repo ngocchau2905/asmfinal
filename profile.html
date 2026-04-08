@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeLux - My Profile | Premium Watch Sales</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e94560 0%, #f39c12 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-right: 50px;
+        }
+
+        .nav-link {
+            color: #fff !important;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #f39c12 !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            color: #e94560 !important;
+            border-bottom: 2px solid #e94560;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-header h1 {
+            font-size: 45px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Profile Section */
+        .profile-section {
+            padding: 50px 0;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #e9ecef;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #e94560 0%, #f39c12 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: white;
+            margin-right: 30px;
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.3);
+        }
+
+        .profile-info h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+
+        .profile-info p {
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .profile-info .email {
+            font-weight: 600;
+            color: #e94560;
+        }
+
+        /* Tabs Navigation */
+        .nav-tabs {
+            border-bottom: 2px solid #e9ecef;
+            margin-bottom: 30px;
+        }
+
+        .nav-tabs .nav-link {
+            border: none;
+            color: #666;
+            padding: 12px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            margin-right: 10px;
+        }
+
+        .nav-tabs .nav-link:hover {
+            border-bottom-color: #f39c12;
+            color: #f39c12;
+        }
+
+        .nav-tabs .nav-link.active {
+            border-bottom-color: #e94560;
+            color: #e94560;
+            background: none;
+        }
+
+        /* Form Group */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 10px;
+            display: block;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #e94560;
+            box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Order History */
+        .order-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #e94560;
+            transition: all 0.3s ease;
+        }
+
+        .order-item:hover {
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.15);
+            transform: translateX(5px);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .order-id {
+            font-weight: 700;
+            color: #1a1a2e;
+            font-size: 16px;
+        }
+
+        .order-status {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .order-status.completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .order-status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .order-status.shipped {
+            background: #cfe2ff;
+            color: #084298;
+        }
+
+        .order-details {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .order-price {
+            font-weight: 700;
+            color: #e94560;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        /* Buttons */
+        .btn-save {
+            background: linear-gradient(135deg, #e94560 0%, #f39c12 100%);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.3);
+            margin-right: 10px;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(233, 69, 96, 0.4);
+            color: white;
+        }
+
+        .btn-cancel {
+            background: white;
+            border: 2px solid #e9ecef;
+            color: #666;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel:hover {
+            border-color: #666;
+            color: #1a1a2e;
+        }
+
+        .btn-logout {
+            background: #dc3545;
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            background: #c82333;
+            color: white;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .empty-state-icon {
+            font-size: 60px;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h3 {
+            color: #1a1a2e;
+            margin-bottom: 10px;
+        }
+
+        /* Alert Messages */
+        .alert-message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: none;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-message.show {
+            display: block;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-content {
+            margin-bottom: 20px;
+        }
+
+        .footer-content p {
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 30px;
+            }
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .profile-avatar {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            .order-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .order-status {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-clock"></i> TimeLux
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html">Register</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="profile.html">Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="cart.html">
+                            <i class="fas fa-shopping-cart"></i> Cart (<span id="cartCount">0</span>)
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header" id="loginPrompt" style="display: none;">
+        <div class="container">
+            <div style="text-align: center; padding: 40px 0;">
+                <i class="fas fa-lock" style="font-size: 60px; margin-bottom: 20px;"></i>
+                <h2>Please Log In</h2>
+                <p>You need to be logged in to view your profile</p>
+                <a href="login.html" style="display: inline-block; margin-top: 20px; background: linear-gradient(135deg, #e94560 0%, #f39c12 100%); color: white; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: 600;">Go to Login</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section class="profile-section" id="profileContent" style="display: none;">
+        <div class="container">
+            <!-- Success Message -->
+            <div class="alert-message alert-success" id="successMessage">
+                <i class="fas fa-check-circle"></i> <span id="successText"></span>
+            </div>
+
+            <!-- Profile Card -->
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h2 id="profileName">Welcome, User</h2>
+                        <p>Email: <span class="email" id="profileEmail">user@example.com</span></p>
+                        <p>Member since <span id="profileDate">-</span></p>
+                    </div>
+                </div>
+
+                <!-- Tabs Navigation -->
+                <ul class="nav nav-tabs" role="tablist">
+                    <li class="nav-item">
+                        <button class="nav-link active" id="personalTab" data-bs-toggle="tab" data-bs-target="#personalInfo">
+                            <i class="fas fa-user-circle"></i> Personal Info
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" id="ordersTab" data-bs-toggle="tab" data-bs-target="#orders">
+                            <i class="fas fa-shopping-bag"></i> Order History
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" id="settingsTab" data-bs-toggle="tab" data-bs-target="#settings">
+                            <i class="fas fa-cog"></i> Settings
+                        </button>
+                    </li>
+                </ul>
+
+                <!-- Tab Content -->
+                <div class="tab-content">
+                    <!-- Personal Info Tab -->
+                    <div class="tab-pane fade show active" id="personalInfo">
+                        <h4 style="margin-bottom: 25px; color: #1a1a2e; font-weight: 700;">Personal Information</h4>
+                        <form id="personalForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="firstName">First Name</label>
+                                        <input type="text" id="firstName" name="firstName" readonly>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="lastName">Last Name</label>
+                                        <input type="text" id="lastName" name="lastName" readonly>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="email">Email Address</label>
+                                        <input type="email" id="email" name="email" readonly>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="phone">Phone Number</label>
+                                        <input type="tel" id="phone" name="phone" readonly>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="gender">Gender</label>
+                                        <input type="text" id="gender" name="gender" readonly>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="registrationDate">Registration Date</label>
+                                        <input type="text" id="registrationDate" name="registrationDate" readonly>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 30px;">
+                                <button type="button" class="btn-save" id="editBtn" onclick="enableEditMode()">
+                                    <i class="fas fa-edit"></i> Edit Profile
+                                </button>
+                                <button type="button" class="btn-save" id="saveBtn" onclick="saveChanges()" style="display: none;">
+                                    <i class="fas fa-save"></i> Save Changes
+                                </button>
+                                <button type="button" class="btn-cancel" id="cancelBtn" onclick="cancelEditMode()" style="display: none;">
+                                    <i class="fas fa-times"></i> Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Order History Tab -->
+                    <div class="tab-pane fade" id="orders">
+                        <h4 style="margin-bottom: 25px; color: #1a1a2e; font-weight: 700;">Order History</h4>
+                        <div id="ordersList"></div>
+                    </div>
+
+                    <!-- Settings Tab -->
+                    <div class="tab-pane fade" id="settings">
+                        <h4 style="margin-bottom: 25px; color: #1a1a2e; font-weight: 700;">Account Settings</h4>
+                        
+                        <div style="margin-bottom: 30px;">
+                            <h5 style="color: #1a1a2e; font-weight: 700; margin-bottom: 15px;">Change Password</h5>
+                            <form id="passwordForm">
+                                <div class="form-group">
+                                    <label for="oldPassword">Current Password</label>
+                                    <input type="password" id="oldPassword" name="oldPassword" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="newPassword">New Password</label>
+                                    <input type="password" id="newPassword" name="newPassword" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirmPassword">Confirm New Password</label>
+                                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                                </div>
+                                <button type="submit" class="btn-save">
+                                    <i class="fas fa-key"></i> Update Password
+                                </button>
+                            </form>
+                        </div>
+
+                        <hr>
+
+                        <div style="margin-top: 30px;">
+                            <h5 style="color: #1a1a2e; font-weight: 700; margin-bottom: 15px;">Danger Zone</h5>
+                            <p style="color: #666; margin-bottom: 15px;">Log out from your account</p>
+                            <button type="button" class="btn-logout" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h5>TimeLux - Premium Watch Sales</h5>
+            <p>&copy; 2026 TimeLux. All rights reserved. | Crafted with <i class="fas fa-heart"></i> for watch enthusiasts</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentUser = null;
+        let isEditMode = false;
+
+        // Update cart count
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            document.getElementById('cartCount').innerText = cart.length;
+        }
+
+        // Load user profile
+        function loadProfile() {
+            const userStr = localStorage.getItem('currentUser');
+            if (!userStr) {
+                document.getElementById('loginPrompt').style.display = 'block';
+                document.getElementById('profileContent').style.display = 'none';
+                return;
+            }
+
+            currentUser = JSON.parse(userStr);
+            document.getElementById('profileContent').style.display = 'block';
+
+            // Find user details from registered users
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === currentUser.email);
+
+            if (user) {
+                // Populate profile
+                document.getElementById('profileName').innerText = `Welcome, ${user.firstName} ${user.lastName}`;
+                document.getElementById('profileEmail').innerText = user.email;
+                document.getElementById('profileDate').innerText = user.registrationDate;
+
+                // Populate form fields
+                document.getElementById('firstName').value = user.firstName;
+                document.getElementById('lastName').value = user.lastName;
+                document.getElementById('email').value = user.email;
+                document.getElementById('phone').value = user.phone;
+                document.getElementById('gender').value = user.gender;
+                document.getElementById('registrationDate').value = user.registrationDate;
+
+                // Load order history
+                loadOrderHistory();
+            }
+        }
+
+        // Load order history (simulated from cart history if available)
+        function loadOrderHistory() {
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            const ordersList = document.getElementById('ordersList');
+
+            if (orders.length === 0) {
+                ordersList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon"><i class="fas fa-box"></i></div>
+                        <h3>No Orders Yet</h3>
+                        <p>You haven't placed any orders yet. Start shopping now!</p>
+                        <a href="index.html" style="display: inline-block; margin-top: 15px; background: linear-gradient(135deg, #e94560 0%, #f39c12 100%); color: white; padding: 12px 30px; border-radius: 8px; text-decoration: none; font-weight: 600;">Shop Now</a>
+                    </div>
+                `;
+            } else {
+                let tableHTML = '<div class="table-responsive"><table class="table"><thead><tr><th>Order ID</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr></thead><tbody>';
+                orders.forEach(order => {
+                    tableHTML += `
+                        <tr>
+                            <td><strong>#${order.id}</strong></td>
+                            <td>${order.date}</td>
+                            <td>${order.itemCount} item(s)</td>
+                            <td>$${order.total.toFixed(2)}</td>
+                            <td><span class="order-status ${order.status}">${order.status}</span></td>
+                        </tr>
+                    `;
+                });
+                tableHTML += '</tbody></table></div>';
+                ordersList.innerHTML = tableHTML;
+            }
+        }
+
+        // Enable edit mode
+        function enableEditMode() {
+            isEditMode = true;
+            document.getElementById('firstName').removeAttribute('readonly');
+            document.getElementById('lastName').removeAttribute('readonly');
+            document.getElementById('phone').removeAttribute('readonly');
+            
+            document.getElementById('editBtn').style.display = 'none';
+            document.getElementById('saveBtn').style.display = 'inline-block';
+            document.getElementById('cancelBtn').style.display = 'inline-block';
+        }
+
+        // Cancel edit mode
+        function cancelEditMode() {
+            isEditMode = false;
+            loadProfile();
+            
+            document.getElementById('editBtn').style.display = 'inline-block';
+            document.getElementById('saveBtn').style.display = 'none';
+            document.getElementById('cancelBtn').style.display = 'none';
+        }
+
+        // Save changes
+        function saveChanges() {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(u => u.email === currentUser.email);
+
+            if (userIndex !== -1) {
+                users[userIndex].firstName = document.getElementById('firstName').value;
+                users[userIndex].lastName = document.getElementById('lastName').value;
+                users[userIndex].phone = document.getElementById('phone').value;
+                
+                localStorage.setItem('users', JSON.stringify(users));
+
+                document.getElementById('successText').innerText = 'Profile updated successfully!';
+                document.getElementById('successMessage').classList.add('show');
+                setTimeout(() => {
+                    document.getElementById('successMessage').classList.remove('show');
+                }, 3000);
+
+                cancelEditMode();
+            }
+        }
+
+        // Handle password change
+        document.getElementById('passwordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const oldPassword = document.getElementById('oldPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === currentUser.email);
+
+            if (user && user.password === oldPassword) {
+                if (newPassword !== confirmPassword) {
+                    alert('New passwords do not match');
+                    return;
+                }
+
+                user.password = newPassword;
+                localStorage.setItem('users', JSON.stringify(users));
+
+                document.getElementById('successText').innerText = 'Password changed successfully!';
+                document.getElementById('successMessage').classList.add('show');
+                setTimeout(() => {
+                    document.getElementById('successMessage').classList.remove('show');
+                }, 3000);
+
+                this.reset();
+            } else {
+                alert('Current password is incorrect');
+            }
+        });
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            loadProfile();
+        });
+    </script>
+</body>
+</html>
